@@ -77,7 +77,7 @@ providers to exercise cancellation and concurrent response ordering.
 
 ## Provider and execution boundaries
 
-[OpenRouter](playground.md) supplies a network provider. [Streaming](streaming.md)
+[Ramp Router](playground.md) supplies a network provider. [Streaming](streaming.md)
 adds reasoning, token accounting, finish reasons and response accumulation.
 [Loops](loops.md) records responses and streams into Sessions and coordinates
 tool execution. Automatic retries, model discovery and multimodal output are
@@ -86,9 +86,9 @@ unsupported.
 ## Session model selection
 
 ```python
-session = ctx.sessions.create('demo', provider='openrouter', model='upstage/solar-mini-4-5')
+session = ctx.sessions.create('demo', provider='ramp-router', model='gpt-6-luna')
 # Or configure a previously created log-only session:
-ctx.llm.select(session, provider='openrouter', model='another-model')
+ctx.llm.select(session, provider='ramp-router', model='another-model')
 await session.run('Hello')
 ```
 

@@ -68,7 +68,7 @@ class Playground(App):
         Binding('ctrl+q', 'quit', 'Quit', priority=True),
     ]
 
-    def __init__(self, factory: Callable[[], Harness], *, model: str, provider: str = 'openrouter') -> None:
+    def __init__(self, factory: Callable[[], Harness], *, model: str, provider: str = 'ramp-router') -> None:
         super().__init__()
         self.theme = 'textual-light'
         self.factory = factory

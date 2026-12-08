@@ -7,6 +7,11 @@ import tomllib
 import tomli_w
 
 from pydis.plugins.openrouter.settings import OpenRouterSettings
+from pydis.plugins.ramp_router.settings import RampRouterSettings
+from pydis.plugins.llm.responses.settings import ResponsesSettings
+
+
+PROVIDERS = {"ramp-router": RampRouterSettings, "openrouter": OpenRouterSettings}
 
 
 class Preferences:
@@ -55,10 +60,10 @@ class Preferences:
             Path(temporary).unlink(missing_ok=True)
 
     def provider(self, name: str, *, api_key: str | None = None) -> None:
-        if name != 'openrouter':
-            raise ValueError('only openrouter is supported')
+        if name not in PROVIDERS:
+            raise ValueError('unsupported provider')
         if api_key is not None:
-            OpenRouterSettings(api_key, 'validation')
+            PROVIDERS[name](api_key, 'validation')
             secrets = self.read('secrets.toml')
             secrets.setdefault('providers', {}).setdefault(name, {})['api_key'] = api_key
             self.write('secrets.toml', secrets)
@@ -68,22 +73,23 @@ class Preferences:
 
     def model(self, model: str, *, provider: str | None = None) -> None:
         config = self.read('config.toml')
-        provider = provider or config.get('provider', 'openrouter')
-        if provider != 'openrouter':
-            raise ValueError('only openrouter is supported')
-        OpenRouterSettings('validation', model)
+        provider = provider or config.get('provider', 'ramp-router')
+        if provider not in PROVIDERS:
+            raise ValueError('unsupported provider')
+        PROVIDERS[provider]('validation', model)
         config.setdefault('providers', {}).setdefault(provider, {})['model'] = model
         self.write('config.toml', config)
 
-    def resolve(self, *, provider: str | None = None, model: str | None = None) -> OpenRouterSettings:
+    def resolve(self, *, provider: str | None = None, model: str | None = None) -> ResponsesSettings:
         config = self.read('config.toml')
-        provider = provider or config.get('provider', 'openrouter')
-        if provider != 'openrouter':
-            raise ValueError('only openrouter is supported')
+        provider = provider or config.get('provider', 'ramp-router')
+        if provider not in PROVIDERS:
+            raise ValueError('unsupported provider')
         model = model or config.get('providers', {}).get(provider, {}).get('model')
         if not model:
             raise ValueError('set a model with pydis model set MODEL or pass --model')
-        key = os.environ.get('OPENROUTER_API_KEY') or self.read('secrets.toml').get('providers', {}).get(provider, {}).get('api_key')
+        variable = provider.upper().replace('-', '_') + '_API_KEY'
+        key = os.environ.get(variable) or self.read('secrets.toml').get('providers', {}).get(provider, {}).get('api_key')
         if not key:
-            raise ValueError('run pydis provider set openrouter or set OPENROUTER_API_KEY')
-        return OpenRouterSettings(key, model)
+            raise ValueError(f'run pydis provider set {provider} or set {variable}')
+        return PROVIDERS[provider](key, model)
