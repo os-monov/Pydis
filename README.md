@@ -1,69 +1,98 @@
 # pydis
 
-Build agent harnesses from plugins. Compose model calls, tools, sessions and persistence in Python, then extend the parts your application needs.
+A headless agent harness for Python, built from plugins.
 
-pydis is a partial Python rewrite of [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It provides a headless runtime, a growing set of plugins, and a Rust codec for event data. Bring your own plugins—or contribute one.
+Model calls, tools, sessions and persistence are plugins you choose and extend. pydis handles their dependencies, startup and cleanup.
 
-## Performance
-
-We run the same scripted workloads through the pinned TypeScript harness and pydis. Model responses are scripted so the measurements capture the exercised harness work.
-
-![Cordis (TypeScript) versus pydis (Python): median wall time](https://raw.githubusercontent.com/os-monov/Pydis/main/docs/assets/performance.png)
-
-| Workload | Cordis (TypeScript) | pydis (Python) |
-| --- | ---: | ---: |
-| Request history | 61.77 ms | 60.77 ms |
-| Cold continuation | 185.22 ms | 218.67 ms |
-| Subagent discovery | 11.13 ms | 1.82 ms |
-| SDK session | 7,041.26 ms | 993.22 ms |
-
-Median wall time from five fresh-process samples per runtime and workload on Apple M4 / 24 GiB with Python 3.13.11; lower is better. Error bars show the measured range. pydis has lower medians for request history, discovery and the SDK workload in this run; Cordis has a lower median for cold continuation.
-
-Correctness checks cover model inputs, tool results, stored events and reloads before timing. These are local synthetic workloads. The implementations have different installed services and storage mechanics; see the [methodology and limits](https://github.com/os-monov/Pydis/blob/main/benchmarks/harness/README.md).
-
-[Workloads and reproduction](https://github.com/os-monov/Pydis/blob/main/benchmarks/harness/README.md) · [Samples and results](https://github.com/os-monov/Pydis/blob/main/benchmarks/harness/results/current/README.md)
+[Documentation](https://github.com/os-monov/Pydis/blob/main/docs/README.md) · [PyPI](https://pypi.org/project/pydis-harness/) · [Write a plugin](https://github.com/os-monov/Pydis/blob/main/docs/intro.md)
 
 ## Get started
 
-Requires Python 3.11+:
+Requires Python 3.11+.
 
 ```sh
 pip install pydis-harness
 ```
 
-The distribution is `pydis-harness`; Python imports and the CLI use `pydis`.
-For the optional terminal playground, install `"pydis-harness[terminal]"`.
-Binary wheels cover macOS and Linux on ARM64 and x86-64, plus Windows x86-64.
-Windows supports in-memory agents; local persistence requires macOS or Linux.
-Source installs require Rust (`cargo` on PATH): `pip install -e .`.
+The package installs as `pydis-harness`; import it as `pydis`.
 
-Save this as `myapp.py` and run `python myapp.py`. The mock provider runs locally without an API key.
+The example below gives an agent a tool to look up Python packages on PyPI. Ask it to compare package requirements, and it fetches the metadata before answering.
+
+Install the provider extra and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in your environment. Use an OpenRouter model that supports tool calling.
+
+```sh
+pip install "pydis-harness[openrouter]"
+```
+
+Save this as `myapp.py`:
 
 ```python
 import asyncio
+import json
+import os
+from urllib.parse import quote
+
+import httpx
 
 from pydis.harness import Harness
 from pydis.plugins import (
     LlmRuntime, Loops, Projection, Sessions, SystemPrompt, ToolCalls, Tools,
 )
-from pydis.plugins.llm import LlmResponse, MockProvider
+from pydis.plugins.openrouter import OpenRouter
 from pydis.plugins.sessions import Message
+from pydis.plugins.tools import ToolDefinition
+
+
+class PyPILookup:
+    requirements = ("tools",)
+
+    def __init__(self, ctx):
+        self.client = httpx.AsyncClient(timeout=10)
+        ctx.effect(lambda: self.client.aclose)
+        ctx.tools.register(ToolDefinition(
+            name="lookup_package",
+            description="Fetch a package's latest version and Python requirement from PyPI.",
+            parameters={
+                "type": "object",
+                "properties": {"package": {"type": "string"}},
+                "required": ["package"],
+                "additionalProperties": False,
+            },
+            execute=self.lookup,
+        ))
+
+    async def lookup(self, arguments):
+        package = quote(arguments["package"], safe="")
+        response = await self.client.get(f"https://pypi.org/pypi/{package}/json")
+        response.raise_for_status()
+        info = response.json()["info"]
+        return json.dumps({key: info[key] for key in ("name", "version", "requires_python")})
 
 
 async def main():
+    model = os.environ["OPENROUTER_MODEL"]
     harness = await (
         Harness()
-        .plugin(Sessions).plugin(Projection).plugin(SystemPrompt)
-        .plugin(Tools).plugin(ToolCalls).plugin(LlmRuntime).plugin(Loops)
+        .plugin(Sessions)
+        .plugin(Projection)
+        .plugin(SystemPrompt)
+        .plugin(Tools)
+        .plugin(ToolCalls)
+        .plugin(LlmRuntime)
+        .plugin(OpenRouter, {"api_key": os.environ["OPENROUTER_API_KEY"], "model": model})
+        .plugin(PyPILookup)
+        .plugin(Loops)
         .build()
     )
     try:
-        harness.ctx.llm.register("mock", MockProvider([
-            LlmResponse((Message("assistant", "Hello from pydis."),)),
-        ]))
-        session = harness.sessions.create("demo", provider="mock", model="mock")
-        result = await session.run("Say hello")
-        print(result.output[0].content)
+        session = harness.sessions.create("packages", provider="openrouter", model=model)
+        result = await session.run(
+            "Look up httpx and rich on PyPI. Compare their latest versions' "
+            "Python requirements. Can I use both on Python 3.11?"
+        )
+        for item in result.output:
+            if isinstance(item, Message):
+                print(item.content)
     finally:
         await harness.aclose()
 
@@ -71,43 +100,48 @@ async def main():
 asyncio.run(main())
 ```
 
-Each plugin owns a part of the agent's behavior. Add [tools](https://github.com/os-monov/Pydis/blob/main/docs/tools.md), [durable sessions](https://github.com/os-monov/Pydis/blob/main/docs/persistence.md), [queued messages](https://github.com/os-monov/Pydis/blob/main/docs/message-queue.md), or [subagent discovery](https://github.com/os-monov/Pydis/blob/main/docs/subagents.md) as you need them. The runtime handles plugin dependencies and cleanup.
+Run `python myapp.py`. The model chooses the tool calls and writes the answer from their results. pydis executes the calls and closes the plugin's HTTP client when the harness shuts down.
 
-For a live model and terminal UI, see the [provider and playground guide](https://github.com/os-monov/Pydis/blob/main/docs/playground.md).
+See the [provider guide](https://github.com/os-monov/Pydis/blob/main/docs/playground.md) for configuration and the optional terminal UI.
 
-## Write a plugin
+Wheels are available for macOS and Linux (ARM64 and x86-64) and Windows (x86-64). Windows supports in-memory agents; persistence requires macOS or Linux. Building from source requires Rust.
 
-A service can also be a plugin:
+## Plugins
 
-```python
-from pydis.core import Service
+Use the bundled plugins or write your own:
 
+- [Tools](https://github.com/os-monov/Pydis/blob/main/docs/tools.md): register functions for an agent to call.
+- [Persistence](https://github.com/os-monov/Pydis/blob/main/docs/persistence.md): save session events and restore sessions.
+- [Message queues](https://github.com/os-monov/Pydis/blob/main/docs/message-queue.md): queue input for a session.
+- [Subagent discovery](https://github.com/os-monov/Pydis/blob/main/docs/subagents.md): inspect child sessions and their timing. This does not launch agents.
 
-class Greeting(Service):
-    provide = "greeting"
+`PyPILookup` above is a custom plugin. Its `requirements` declares the service it needs; `ctx.tools.register()` exposes its tool to the model; `ctx.effect()` registers cleanup.
 
-    def hello(self, name: str) -> str:
-        return f"Hello, {name}!"
-```
+The [plugin guide](https://github.com/os-monov/Pydis/blob/main/docs/intro.md) covers services, dependencies and events. Plugins can live in your application or in a separate Python package.
 
-Add `.plugin(Greeting)` to your harness before `.build()`, then call `harness.ctx.greeting.hello("world")`.
+## Performance
 
-Declare dependencies with `requirements = ("sessions",)`. Register listeners through `ctx.on()` and resources through `ctx.effect()` so they are cleaned up when the plugin closes. [Plugin guide](https://github.com/os-monov/Pydis/blob/main/docs/intro.md) · [Typed settings](https://github.com/os-monov/Pydis/blob/main/docs/config.md)
+Cordis (TypeScript) and pydis (Python), running four local workloads with scripted model responses:
 
-**Have a useful plugin? Open a pull request.** Include a usage example and tests covering behavior, failures and cleanup. Plugins can also live in your own Python package and be passed directly to `.plugin()`.
+![Cordis (TypeScript) versus pydis (Python): median wall time](https://raw.githubusercontent.com/os-monov/Pydis/main/docs/assets/performance.png)
 
-## Documentation
+Bars show median wall time across five fresh-process runs on Apple M4 with Python 3.13.11; error bars show the range. Lower is better. pydis was faster in three workloads; Cordis was faster in cold continuation. These measure harness work, not model latency; installed services and storage differ.
 
-[Browse the docs](https://github.com/os-monov/Pydis/blob/main/docs/README.md) for harness assembly, model streaming, tools, persistence and plugin lifecycle contracts.
+[Results and samples](https://github.com/os-monov/Pydis/blob/main/benchmarks/harness/results/current/README.md) · [Methodology and reproduction](https://github.com/os-monov/Pydis/blob/main/benchmarks/harness/README.md)
 
-Run the test suite with:
+## Contributing
+
+Plugin contributions are welcome. Include a usage example and tests for behavior, failures and cleanup.
+
+To develop locally, clone the repository and run these commands from its root. You will need Python 3.11+ and Rust:
 
 ```sh
+pip install -e ".[terminal]"
 python -m unittest discover -s tests -v
 ```
 
-## Attribution and license
+The full test suite requires macOS or Linux.
 
-pydis adapts work from DeepSeek Harness and its version of [Cordis](https://github.com/cordiverse/cordis). This is a partial rewrite; the [documentation](https://github.com/os-monov/Pydis/blob/main/docs/README.md) describes the supported APIs and their limits.
+## License
 
-[MIT licensed](https://github.com/os-monov/Pydis/blob/main/LICENSE), with upstream copyright notices retained.
+pydis is a partial Python rewrite of [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), which builds on [Cordis](https://github.com/cordiverse/cordis). [MIT licensed](https://github.com/os-monov/Pydis/blob/main/LICENSE), with upstream copyright notices retained.
