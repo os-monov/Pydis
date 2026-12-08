@@ -1,0 +1,113 @@
+{
+  "request-history": {
+    "requests": 40,
+    "toolCalls": 0,
+    "conversationItems": 10521,
+    "conversationSha256": "535dddc123443b7490c50b9e1d860a319ca54886835451a80383c76a93ca159a",
+    "streamResponses": 1640,
+    "eventCounts": {
+      "typescript": {
+        "turn/start": 840,
+        "step/start": 1640,
+        "system/message": 2,
+        "user/message": 840,
+        "assistant/message": 1640,
+        "tool/call": 3200,
+        "tool/result": 3200,
+        "step/end": 1640,
+        "turn/end": 840,
+        "session/end-seed": 1,
+        "agent/inbox/spliced": 80,
+        "request/header": 1,
+        "request/context": 1
+      },
+      "python": {
+        "turn/start": 840,
+        "step/start": 1640,
+        "system/message": 2,
+        "user/message": 840,
+        "assistant/message": 1640,
+        "tool/call": 3200,
+        "tool/result": 3200,
+        "step/end": 1640,
+        "turn/end": 840,
+        "model/selected": 1,
+        "queue/append": 40,
+        "queue/pop": 40,
+        "request/config": 1
+      }
+    },
+    "checks": [
+      "all request hashes and schemas",
+      "all stored stream chunk hashes",
+      "ordered tool invocations",
+      "tool result references and success",
+      "queue transitions and input identity",
+      "full request configuration (reference header/context; pydis request/config)",
+      "final conversation",
+      "turn/step/message/tool counts",
+      "fresh-process reload preserves exact persisted prefix and streams (reference appends one session/end-seed)"
+    ]
+  },
+  "tool-continuation": {
+    "requests": 40,
+    "toolCalls": 160,
+    "conversationItems": 10821,
+    "conversationSha256": "4f0e7b608f6ac204724f9146517fe332baf6b86d90d48c55a8528156914b2617",
+    "streamResponses": 1640,
+    "eventCounts": {
+      "typescript": {
+        "turn/start": 820,
+        "step/start": 1640,
+        "system/message": 2,
+        "user/message": 820,
+        "assistant/message": 1640,
+        "tool/call": 3360,
+        "tool/result": 3360,
+        "step/end": 1640,
+        "turn/end": 820,
+        "session/end-seed": 1,
+        "agent/inbox/spliced": 40,
+        "request/header": 1,
+        "request/context": 1
+      },
+      "python": {
+        "turn/start": 820,
+        "step/start": 1640,
+        "system/message": 2,
+        "user/message": 820,
+        "assistant/message": 1640,
+        "tool/call": 3360,
+        "tool/result": 3360,
+        "step/end": 1640,
+        "turn/end": 820,
+        "model/selected": 1,
+        "queue/append": 20,
+        "queue/pop": 20,
+        "request/config": 1
+      }
+    },
+    "checks": [
+      "all request hashes and schemas",
+      "all stored stream chunk hashes",
+      "ordered tool invocations",
+      "tool result references and success",
+      "queue transitions and input identity",
+      "full request configuration (reference header/context; pydis request/config)",
+      "final conversation",
+      "turn/step/message/tool counts",
+      "fresh-process reload preserves exact persisted prefix and streams (reference appends one session/end-seed)"
+    ]
+  },
+  "catalog": {
+    "children": 16,
+    "logs": 17,
+    "inheritedTurnsPerChild": 80,
+    "checks": [
+      "every catalog row in order",
+      "every exported projection on first and repeat reads",
+      "exact parent/child metadata and inheritance boundary",
+      "every persisted event/stream in all 17 logs"
+    ]
+  }
+}

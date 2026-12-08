@@ -1,0 +1,127 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: Wheel (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: macos-15
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Remap build paths
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          roots = [str(Path.home()), str(Path.cwd()), "/root", "/io", "/github/workspace"]
+          flags = " ".join(f"--remap-path-prefix={root}=/build" for root in roots)
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"RUSTFLAGS={flags}\n")
+          PYTHON
+      - uses: PyO3/maturin-action@423a6347767a8b16e65c2a7a7042e4a921528da8 # v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: auto
+          args: --release --locked --strip --out dist --find-interpreter
+      - name: Install wheel and test dependencies
+        shell: bash
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip install 'httpx>=0.28,<1' 'textual>=8.2,<9' 'tomli-w>=1.2,<2'
+      - name: Test installed wheel
+        run: python -I tools/check_install.py
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Check minimum Python version
+        shell: bash
+        run: |
+          python -m pip install dist/*.whl
+          python -I tools/check_install.py --smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-${{ matrix.target }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  sdist:
+    name: Source distribution
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: PyO3/maturin-action@423a6347767a8b16e65c2a7a7042e4a921528da8 # v1
+        with:
+          command: sdist
+          args: --out dist
+      - name: Check package metadata and install source distribution
+        shell: bash
+        run: |
+          python -m pip install twine
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.tar.gz
+          python -I tools/check_install.py --smoke
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [wheels, sdist]
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pydis-harness
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PYTHON'
+          import email, os, zipfile
+          from pathlib import Path
+          for wheel in Path("dist").glob("*.whl"):
+              with zipfile.ZipFile(wheel) as archive:
+                  name = next(n for n in archive.namelist() if n.endswith(".dist-info/METADATA"))
+                  metadata = email.message_from_bytes(archive.read(name))
+                  assert metadata["Name"] == "pydis-harness"
+                  assert os.environ["RELEASE_TAG"] == "v" + metadata["Version"]
+          PYTHON
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

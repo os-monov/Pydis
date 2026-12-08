@@ -1,0 +1,51 @@
+{
+  "turns": 100,
+  "requests": 200,
+  "toolCalls": 800,
+  "eventCounts": {
+    "typescript": {
+      "agent/inbox/spliced": 200,
+      "turn/start": 100,
+      "step/start": 200,
+      "system/message": 1,
+      "user/message": 101,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 1,
+      "assistant/message": 200,
+      "tool/call": 800,
+      "tool/result": 800,
+      "step/end": 200,
+      "turn/end": 100
+    },
+    "python": {
+      "model/selected": 1,
+      "queue/append": 100,
+      "turn/start": 100,
+      "queue/pop": 100,
+      "user/message": 101,
+      "step/start": 200,
+      "system/message": 1,
+      "session/title": 1,
+      "request/config": 1,
+      "assistant/message": 200,
+      "tool/call": 800,
+      "tool/result": 800,
+      "step/end": 200,
+      "turn/end": 100
+    }
+  },
+  "conversationSha256": "9abc69b7b32791fce60451db208c10c7bedb9d8774389818c11911e52f69d6c1",
+  "checks": [
+    "every actual model request/hash/full tool schema",
+    "every stored stream hash",
+    "full projected conversation",
+    "800 real file-view outputs and exact call/result links",
+    "exclusive tool ordering",
+    "durable queue identity and configuration",
+    "working-directory source and fallback title",
+    "every SDK event notification exactly once in log order",
+    "all final responses and running/idle transitions",
+    "fresh-process pydis reload preserves every event exactly; TypeScript audit reads the closed on-disk log"
+  ]
+}

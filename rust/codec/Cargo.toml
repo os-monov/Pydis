@@ -1,0 +1,18 @@
+[package]
+name = "pydis-codec"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "codec"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.27.1", features = ["extension-module", "abi3-py311"] }
+serde = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

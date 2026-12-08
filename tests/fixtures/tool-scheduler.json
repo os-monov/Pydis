@@ -1,0 +1,88 @@
+{
+  "revision": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+  "source": "packages/core/tools/src/batch.ts",
+  "sourceHash": "5451e17f844cea8a56b8bf6dfadbf357d3081c4796d0b1046b761a82e4d8e355",
+  "artifactHash": "8a837f2248ed22ae2ed0031189aa3c0e0a698a08c312a924020b17749c0f7448",
+  "node": "v22.22.2",
+  "scope": "Actual scheduler with controlled pipeline; runtime imports stubbed; no log, policy or cancellation parity claim.",
+  "cases": [
+    {
+      "limit": 1,
+      "starts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ends": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "commits": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "peak": 1,
+      "barrierOverlap": false
+    },
+    {
+      "limit": 2,
+      "starts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ends": [
+        "1",
+        "2",
+        "0",
+        "3",
+        "4"
+      ],
+      "commits": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "peak": 2,
+      "barrierOverlap": false
+    },
+    {
+      "limit": 10,
+      "starts": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ends": [
+        "1",
+        "2",
+        "0",
+        "3",
+        "4"
+      ],
+      "commits": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "peak": 3,
+      "barrierOverlap": false
+    }
+  ]
+}

@@ -1,0 +1,1441 @@
+{
+  "history": [
+    {
+      "type": "turn/start",
+      "seq": 0,
+      "time": 1700000000000,
+      "data": {
+        "turn": 1
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 1,
+      "time": 1700000000001,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "system/message",
+      "seq": 2,
+      "time": 1700000000002,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "system-head",
+          "role": "system",
+          "content": [],
+          "source": {
+            "kind": "system-prompt"
+          }
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "user/message",
+      "seq": 3,
+      "time": 1700000000003,
+      "data": {
+        "id": "prompt-1",
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Inspect synthetic module 1"
+          }
+        ],
+        "source": {
+          "kind": "user"
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "assistant/message",
+      "seq": 4,
+      "time": 1700000000004,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "reply-1-1",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "reasoning",
+              "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+            },
+            {
+              "type": "text",
+              "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+            },
+            {
+              "type": "tool-call",
+              "id": "call-3-0",
+              "name": "bench_tool",
+              "arguments": "{\"ordinal\":300}"
+            },
+            {
+              "type": "tool-call",
+              "id": "call-3-1",
+              "name": "bench_tool",
+              "arguments": "{\"ordinal\":301}"
+            },
+            {
+              "type": "tool-call",
+              "id": "call-3-2",
+              "name": "bench_tool",
+              "arguments": "{\"ordinal\":302}"
+            },
+            {
+              "type": "tool-call",
+              "id": "call-3-3",
+              "name": "bench_tool",
+              "arguments": "{\"ordinal\":303}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "bench",
+            "model": "bench"
+          }
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1700000001100,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "reasoning"
+            }
+          },
+          {
+            "type": "reasoning-chunks",
+            "time0": 1700000001101,
+            "index": 0,
+            "dt": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "texts": [
+              "Inspect the synt",
+              "hetic result. In",
+              "spect the synthe",
+              "tic result. Insp",
+              "ect the syntheti",
+              "c result. Inspec",
+              "t the synthetic ",
+              "result. Inspect ",
+              "the synthetic re",
+              "sult. Inspect th",
+              "e synthetic resu",
+              "lt. Inspect the ",
+              "synthetic result",
+              ". Inspect the sy",
+              "nthetic result. "
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001116,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "reasoning",
+                "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001117,
+            "chunk": {
+              "type": "block-start",
+              "index": 1,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1700000001118,
+            "index": 1,
+            "dt": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "texts": [
+              "Synthetic respon",
+              "se. Synthetic re",
+              "sponse. Syntheti",
+              "c response. Synt",
+              "hetic response. ",
+              "Synthetic respon",
+              "se. Synthetic re",
+              "sponse. Syntheti",
+              "c response. Synt",
+              "hetic response. "
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001128,
+            "chunk": {
+              "type": "block-end",
+              "index": 1,
+              "block": {
+                "type": "text",
+                "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001129,
+            "chunk": {
+              "type": "block-start",
+              "index": 2,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "tool-call-chunks",
+            "time0": 1700000001130,
+            "index": 2,
+            "dt": [
+              1
+            ],
+            "id": "call-3-0",
+            "name": "bench_tool",
+            "args": [
+              "{\"ordina",
+              "l\":300}"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001132,
+            "chunk": {
+              "type": "block-end",
+              "index": 2,
+              "block": {
+                "type": "tool-call",
+                "id": "call-3-0",
+                "name": "bench_tool",
+                "arguments": "{\"ordinal\":300}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001133,
+            "chunk": {
+              "type": "block-start",
+              "index": 3,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "tool-call-chunks",
+            "time0": 1700000001134,
+            "index": 3,
+            "dt": [
+              1
+            ],
+            "id": "call-3-1",
+            "name": "bench_tool",
+            "args": [
+              "{\"ordina",
+              "l\":301}"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001136,
+            "chunk": {
+              "type": "block-end",
+              "index": 3,
+              "block": {
+                "type": "tool-call",
+                "id": "call-3-1",
+                "name": "bench_tool",
+                "arguments": "{\"ordinal\":301}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001137,
+            "chunk": {
+              "type": "block-start",
+              "index": 4,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "tool-call-chunks",
+            "time0": 1700000001138,
+            "index": 4,
+            "dt": [
+              1
+            ],
+            "id": "call-3-2",
+            "name": "bench_tool",
+            "args": [
+              "{\"ordina",
+              "l\":302}"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001140,
+            "chunk": {
+              "type": "block-end",
+              "index": 4,
+              "block": {
+                "type": "tool-call",
+                "id": "call-3-2",
+                "name": "bench_tool",
+                "arguments": "{\"ordinal\":302}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001141,
+            "chunk": {
+              "type": "block-start",
+              "index": 5,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "tool-call-chunks",
+            "time0": 1700000001142,
+            "index": 5,
+            "dt": [
+              1
+            ],
+            "id": "call-3-3",
+            "name": "bench_tool",
+            "args": [
+              "{\"ordina",
+              "l\":303}"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001144,
+            "chunk": {
+              "type": "block-end",
+              "index": 5,
+              "block": {
+                "type": "tool-call",
+                "id": "call-3-3",
+                "name": "bench_tool",
+                "arguments": "{\"ordinal\":303}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001145,
+            "chunk": {
+              "type": "usage",
+              "usage": {
+                "inputTokens": 10000,
+                "outputTokens": 100
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001146,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 5,
+      "time": 1700000000005,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "call-3-0",
+        "name": "bench_tool",
+        "arguments": "{\"ordinal\":300}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 6,
+      "time": 1700000000006,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "result-call-3-0",
+          "role": "tool",
+          "toolCallId": "call-3-0",
+          "isError": false,
+          "source": {
+            "kind": "tool",
+            "callId": "call-3-0"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "module 1\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport co"
+            }
+          ]
+        }
+      },
+      "sourceEventSeqs": [
+        5
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 7,
+      "time": 1700000000007,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "call-3-1",
+        "name": "bench_tool",
+        "arguments": "{\"ordinal\":301}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 8,
+      "time": 1700000000008,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "result-call-3-1",
+          "role": "tool",
+          "toolCallId": "call-3-1",
+          "isError": false,
+          "source": {
+            "kind": "tool",
+            "callId": "call-3-1"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "module 1\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport co"
+            }
+          ]
+        }
+      },
+      "sourceEventSeqs": [
+        7
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 9,
+      "time": 1700000000009,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "call-3-2",
+        "name": "bench_tool",
+        "arguments": "{\"ordinal\":302}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 10,
+      "time": 1700000000010,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "result-call-3-2",
+          "role": "tool",
+          "toolCallId": "call-3-2",
+          "isError": false,
+          "source": {
+            "kind": "tool",
+            "callId": "call-3-2"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "module 1\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport co"
+            }
+          ]
+        }
+      },
+      "sourceEventSeqs": [
+        9
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 11,
+      "time": 1700000000011,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "call-3-3",
+        "name": "bench_tool",
+        "arguments": "{\"ordinal\":303}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 12,
+      "time": 1700000000012,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "id": "result-call-3-3",
+          "role": "tool",
+          "toolCallId": "call-3-3",
+          "isError": false,
+          "source": {
+            "kind": "tool",
+            "callId": "call-3-3"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "module 1\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport const synthetic = 42;\nexport co"
+            }
+          ]
+        }
+      },
+      "sourceEventSeqs": [
+        11
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 13,
+      "time": 1700000000013,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 14,
+      "time": 1700000000014,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 15,
+      "time": 1700000000015,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "id": "reply-1-2",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "reasoning",
+              "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+            },
+            {
+              "type": "text",
+              "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "bench",
+            "model": "bench"
+          }
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1700000001200,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "reasoning"
+            }
+          },
+          {
+            "type": "reasoning-chunks",
+            "time0": 1700000001201,
+            "index": 0,
+            "dt": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "texts": [
+              "Inspect the synt",
+              "hetic result. In",
+              "spect the synthe",
+              "tic result. Insp",
+              "ect the syntheti",
+              "c result. Inspec",
+              "t the synthetic ",
+              "result. Inspect ",
+              "the synthetic re",
+              "sult. Inspect th",
+              "e synthetic resu",
+              "lt. Inspect the ",
+              "synthetic result",
+              ". Inspect the sy",
+              "nthetic result. "
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001216,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "reasoning",
+                "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001217,
+            "chunk": {
+              "type": "block-start",
+              "index": 1,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1700000001218,
+            "index": 1,
+            "dt": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "texts": [
+              "Synthetic respon",
+              "se. Synthetic re",
+              "sponse. Syntheti",
+              "c response. Synt",
+              "hetic response. ",
+              "Synthetic respon",
+              "se. Synthetic re",
+              "sponse. Syntheti",
+              "c response. Synt",
+              "hetic response. "
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001228,
+            "chunk": {
+              "type": "block-end",
+              "index": 1,
+              "block": {
+                "type": "text",
+                "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001229,
+            "chunk": {
+              "type": "usage",
+              "usage": {
+                "inputTokens": 10000,
+                "outputTokens": 100
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1700000001230,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 16,
+      "time": 1700000000016,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 17,
+      "time": 1700000000017,
+      "data": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    }
+  ],
+  "streams": {
+    "4": [
+      {
+        "time": 1700000001100,
+        "chunk": {
+          "type": "block-start",
+          "index": 0,
+          "blockType": "reasoning"
+        }
+      },
+      {
+        "time": 1700000001101,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "Inspect the synt"
+        }
+      },
+      {
+        "time": 1700000001102,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "hetic result. In"
+        }
+      },
+      {
+        "time": 1700000001103,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "spect the synthe"
+        }
+      },
+      {
+        "time": 1700000001104,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "tic result. Insp"
+        }
+      },
+      {
+        "time": 1700000001105,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "ect the syntheti"
+        }
+      },
+      {
+        "time": 1700000001106,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "c result. Inspec"
+        }
+      },
+      {
+        "time": 1700000001107,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "t the synthetic "
+        }
+      },
+      {
+        "time": 1700000001108,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "result. Inspect "
+        }
+      },
+      {
+        "time": 1700000001109,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "the synthetic re"
+        }
+      },
+      {
+        "time": 1700000001110,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "sult. Inspect th"
+        }
+      },
+      {
+        "time": 1700000001111,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "e synthetic resu"
+        }
+      },
+      {
+        "time": 1700000001112,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "lt. Inspect the "
+        }
+      },
+      {
+        "time": 1700000001113,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "synthetic result"
+        }
+      },
+      {
+        "time": 1700000001114,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": ". Inspect the sy"
+        }
+      },
+      {
+        "time": 1700000001115,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "nthetic result. "
+        }
+      },
+      {
+        "time": 1700000001116,
+        "chunk": {
+          "type": "block-end",
+          "index": 0,
+          "block": {
+            "type": "reasoning",
+            "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+          }
+        }
+      },
+      {
+        "time": 1700000001117,
+        "chunk": {
+          "type": "block-start",
+          "index": 1,
+          "blockType": "text"
+        }
+      },
+      {
+        "time": 1700000001118,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "Synthetic respon"
+        }
+      },
+      {
+        "time": 1700000001119,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "se. Synthetic re"
+        }
+      },
+      {
+        "time": 1700000001120,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "sponse. Syntheti"
+        }
+      },
+      {
+        "time": 1700000001121,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "c response. Synt"
+        }
+      },
+      {
+        "time": 1700000001122,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "hetic response. "
+        }
+      },
+      {
+        "time": 1700000001123,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "Synthetic respon"
+        }
+      },
+      {
+        "time": 1700000001124,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "se. Synthetic re"
+        }
+      },
+      {
+        "time": 1700000001125,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "sponse. Syntheti"
+        }
+      },
+      {
+        "time": 1700000001126,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "c response. Synt"
+        }
+      },
+      {
+        "time": 1700000001127,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "hetic response. "
+        }
+      },
+      {
+        "time": 1700000001128,
+        "chunk": {
+          "type": "block-end",
+          "index": 1,
+          "block": {
+            "type": "text",
+            "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+          }
+        }
+      },
+      {
+        "time": 1700000001129,
+        "chunk": {
+          "type": "block-start",
+          "index": 2,
+          "blockType": "tool-call"
+        }
+      },
+      {
+        "time": 1700000001130,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 2,
+          "id": "call-3-0",
+          "name": "bench_tool",
+          "argumentsDelta": "{\"ordina"
+        }
+      },
+      {
+        "time": 1700000001131,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 2,
+          "id": "call-3-0",
+          "name": "bench_tool",
+          "argumentsDelta": "l\":300}"
+        }
+      },
+      {
+        "time": 1700000001132,
+        "chunk": {
+          "type": "block-end",
+          "index": 2,
+          "block": {
+            "type": "tool-call",
+            "id": "call-3-0",
+            "name": "bench_tool",
+            "arguments": "{\"ordinal\":300}"
+          }
+        }
+      },
+      {
+        "time": 1700000001133,
+        "chunk": {
+          "type": "block-start",
+          "index": 3,
+          "blockType": "tool-call"
+        }
+      },
+      {
+        "time": 1700000001134,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 3,
+          "id": "call-3-1",
+          "name": "bench_tool",
+          "argumentsDelta": "{\"ordina"
+        }
+      },
+      {
+        "time": 1700000001135,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 3,
+          "id": "call-3-1",
+          "name": "bench_tool",
+          "argumentsDelta": "l\":301}"
+        }
+      },
+      {
+        "time": 1700000001136,
+        "chunk": {
+          "type": "block-end",
+          "index": 3,
+          "block": {
+            "type": "tool-call",
+            "id": "call-3-1",
+            "name": "bench_tool",
+            "arguments": "{\"ordinal\":301}"
+          }
+        }
+      },
+      {
+        "time": 1700000001137,
+        "chunk": {
+          "type": "block-start",
+          "index": 4,
+          "blockType": "tool-call"
+        }
+      },
+      {
+        "time": 1700000001138,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 4,
+          "id": "call-3-2",
+          "name": "bench_tool",
+          "argumentsDelta": "{\"ordina"
+        }
+      },
+      {
+        "time": 1700000001139,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 4,
+          "id": "call-3-2",
+          "name": "bench_tool",
+          "argumentsDelta": "l\":302}"
+        }
+      },
+      {
+        "time": 1700000001140,
+        "chunk": {
+          "type": "block-end",
+          "index": 4,
+          "block": {
+            "type": "tool-call",
+            "id": "call-3-2",
+            "name": "bench_tool",
+            "arguments": "{\"ordinal\":302}"
+          }
+        }
+      },
+      {
+        "time": 1700000001141,
+        "chunk": {
+          "type": "block-start",
+          "index": 5,
+          "blockType": "tool-call"
+        }
+      },
+      {
+        "time": 1700000001142,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 5,
+          "id": "call-3-3",
+          "name": "bench_tool",
+          "argumentsDelta": "{\"ordina"
+        }
+      },
+      {
+        "time": 1700000001143,
+        "chunk": {
+          "type": "tool-call-delta",
+          "index": 5,
+          "id": "call-3-3",
+          "name": "bench_tool",
+          "argumentsDelta": "l\":303}"
+        }
+      },
+      {
+        "time": 1700000001144,
+        "chunk": {
+          "type": "block-end",
+          "index": 5,
+          "block": {
+            "type": "tool-call",
+            "id": "call-3-3",
+            "name": "bench_tool",
+            "arguments": "{\"ordinal\":303}"
+          }
+        }
+      },
+      {
+        "time": 1700000001145,
+        "chunk": {
+          "type": "usage",
+          "usage": {
+            "inputTokens": 10000,
+            "outputTokens": 100
+          }
+        }
+      },
+      {
+        "time": 1700000001146,
+        "chunk": {
+          "type": "finish",
+          "reason": {
+            "kind": "tool-calls"
+          }
+        }
+      }
+    ],
+    "15": [
+      {
+        "time": 1700000001200,
+        "chunk": {
+          "type": "block-start",
+          "index": 0,
+          "blockType": "reasoning"
+        }
+      },
+      {
+        "time": 1700000001201,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "Inspect the synt"
+        }
+      },
+      {
+        "time": 1700000001202,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "hetic result. In"
+        }
+      },
+      {
+        "time": 1700000001203,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "spect the synthe"
+        }
+      },
+      {
+        "time": 1700000001204,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "tic result. Insp"
+        }
+      },
+      {
+        "time": 1700000001205,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "ect the syntheti"
+        }
+      },
+      {
+        "time": 1700000001206,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "c result. Inspec"
+        }
+      },
+      {
+        "time": 1700000001207,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "t the synthetic "
+        }
+      },
+      {
+        "time": 1700000001208,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "result. Inspect "
+        }
+      },
+      {
+        "time": 1700000001209,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "the synthetic re"
+        }
+      },
+      {
+        "time": 1700000001210,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "sult. Inspect th"
+        }
+      },
+      {
+        "time": 1700000001211,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "e synthetic resu"
+        }
+      },
+      {
+        "time": 1700000001212,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "lt. Inspect the "
+        }
+      },
+      {
+        "time": 1700000001213,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "synthetic result"
+        }
+      },
+      {
+        "time": 1700000001214,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": ". Inspect the sy"
+        }
+      },
+      {
+        "time": 1700000001215,
+        "chunk": {
+          "type": "reasoning-delta",
+          "index": 0,
+          "text": "nthetic result. "
+        }
+      },
+      {
+        "time": 1700000001216,
+        "chunk": {
+          "type": "block-end",
+          "index": 0,
+          "block": {
+            "type": "reasoning",
+            "text": "Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. Inspect the synthetic result. "
+          }
+        }
+      },
+      {
+        "time": 1700000001217,
+        "chunk": {
+          "type": "block-start",
+          "index": 1,
+          "blockType": "text"
+        }
+      },
+      {
+        "time": 1700000001218,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "Synthetic respon"
+        }
+      },
+      {
+        "time": 1700000001219,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "se. Synthetic re"
+        }
+      },
+      {
+        "time": 1700000001220,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "sponse. Syntheti"
+        }
+      },
+      {
+        "time": 1700000001221,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "c response. Synt"
+        }
+      },
+      {
+        "time": 1700000001222,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "hetic response. "
+        }
+      },
+      {
+        "time": 1700000001223,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "Synthetic respon"
+        }
+      },
+      {
+        "time": 1700000001224,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "se. Synthetic re"
+        }
+      },
+      {
+        "time": 1700000001225,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "sponse. Syntheti"
+        }
+      },
+      {
+        "time": 1700000001226,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "c response. Synt"
+        }
+      },
+      {
+        "time": 1700000001227,
+        "chunk": {
+          "type": "text-delta",
+          "index": 1,
+          "text": "hetic response. "
+        }
+      },
+      {
+        "time": 1700000001228,
+        "chunk": {
+          "type": "block-end",
+          "index": 1,
+          "block": {
+            "type": "text",
+            "text": "Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. Synthetic response. "
+          }
+        }
+      },
+      {
+        "time": 1700000001229,
+        "chunk": {
+          "type": "usage",
+          "usage": {
+            "inputTokens": 10000,
+            "outputTokens": 100
+          }
+        }
+      },
+      {
+        "time": 1700000001230,
+        "chunk": {
+          "type": "finish",
+          "reason": {
+            "kind": "stop"
+          }
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "commit": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+    "fullHistorySha256": "2dd0a43140f193946c9d1d074807b408c664cc5c4e2aa77b991dba95cbfbe242",
+    "scope": "First completed turn, unchanged source generator events and expanded streams."
+  }
+}

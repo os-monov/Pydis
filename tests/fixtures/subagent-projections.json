@@ -1,0 +1,2047 @@
+{
+  "revision": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+  "node": "v22.22.2",
+  "hashes": {
+    "packages/subagent/subagent/src/error.ts": "e41a7734e55f60b2c92eb66fc24d34d3890335c68747bcda527c9e3540b91c6c",
+    "packages/subagent/subagent/src/names.ts": "5573918f19e7b210303f75daa733bc4d47581b9034f86eaa02960aa390b61ca4",
+    "packages/subagent/subagent/src/catalog.ts": "66cc05b048fa275b8a2c17508520ce37d55663b089f7fc97774996faf2300560",
+    "packages/subagent/subagent/src/descriptor.ts": "9b080ad713b781e0b00abc7470ad245a37af57afb1ee52b96b662c5e41b2e6bb",
+    "packages/subagent/subagent/src/projection.ts": "8e3f7b28b5b427659fd06583134878009c50a6bcab0c1a6adbf7068215ff44c8",
+    "node_modules/.pnpm/zod@4.6.6/node_modules/zod/index.cjs": "d93a8730d52c0fedab13619c8bc971cc99934c13d8dce7c97ee4d03a98d4096e",
+    "packages/util/chunked-list/lib/index.js": "30285ec550e8fd1d7507913333ef9f2138b0ca8f2fd033a73dace80cf95b1957",
+    "packages/llm/llm/lib/index.js": "2ae8ba1a68ef499b3b32beda92f5a2c1439acb462a4e46db97015c406bd3f2d8",
+    "packages/core/session/lib/index.js": "0cfa810b5cd83b1aad3a9974263bb5b864aa2bb1c07d6b7ca75f7ff58de810ad",
+    "packages/util/values/lib/index.js": "8b4ffdf40126d48bd22017b4671f7e90612d01833fc865f7a0b60d3de4183e8b"
+  },
+  "artifactSha256": "34ae4bb9132752e878dc4ca695080d2f258f29d90fee351fb3a3a0e34327e7eb",
+  "scope": "Pinned production projection folds only; not subagent execution or full persistence parity.",
+  "cases": [
+    {
+      "name": "empty",
+      "events": [],
+      "inherited": 0,
+      "snapshots": []
+    },
+    {
+      "name": "sixteen-children",
+      "events": [
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-0",
+            "childCreatedAt": 100,
+            "mode": "continuable",
+            "label": "Child 0"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-1",
+            "childCreatedAt": 101,
+            "mode": "continuable",
+            "label": "Child 1"
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-2",
+            "childCreatedAt": 102,
+            "mode": "continuable",
+            "label": "Child 2"
+          },
+          "seq": 2,
+          "time": 120
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-3",
+            "childCreatedAt": 103,
+            "mode": "continuable",
+            "label": "Child 3"
+          },
+          "seq": 3,
+          "time": 130
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-4",
+            "childCreatedAt": 104,
+            "mode": "continuable",
+            "label": "Child 4"
+          },
+          "seq": 4,
+          "time": 140
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-5",
+            "childCreatedAt": 105,
+            "mode": "continuable",
+            "label": "Child 5"
+          },
+          "seq": 5,
+          "time": 150
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-6",
+            "childCreatedAt": 106,
+            "mode": "continuable",
+            "label": "Child 6"
+          },
+          "seq": 6,
+          "time": 160
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-7",
+            "childCreatedAt": 107,
+            "mode": "continuable",
+            "label": "Child 7"
+          },
+          "seq": 7,
+          "time": 170
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-8",
+            "childCreatedAt": 108,
+            "mode": "continuable",
+            "label": "Child 8"
+          },
+          "seq": 8,
+          "time": 180
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-9",
+            "childCreatedAt": 109,
+            "mode": "continuable",
+            "label": "Child 9"
+          },
+          "seq": 9,
+          "time": 190
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-10",
+            "childCreatedAt": 110,
+            "mode": "continuable",
+            "label": "Child 10"
+          },
+          "seq": 10,
+          "time": 200
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-11",
+            "childCreatedAt": 111,
+            "mode": "continuable",
+            "label": "Child 11"
+          },
+          "seq": 11,
+          "time": 210
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-12",
+            "childCreatedAt": 112,
+            "mode": "continuable",
+            "label": "Child 12"
+          },
+          "seq": 12,
+          "time": 220
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-13",
+            "childCreatedAt": 113,
+            "mode": "continuable",
+            "label": "Child 13"
+          },
+          "seq": 13,
+          "time": 230
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-14",
+            "childCreatedAt": 114,
+            "mode": "continuable",
+            "label": "Child 14"
+          },
+          "seq": 14,
+          "time": 240
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-15",
+            "childCreatedAt": 115,
+            "mode": "continuable",
+            "label": "Child 15"
+          },
+          "seq": 15,
+          "time": 250
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            },
+            {
+              "id": "child-11",
+              "createdAt": 111,
+              "mode": "continuable",
+              "label": "Child 11"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            },
+            {
+              "id": "child-11",
+              "createdAt": 111,
+              "mode": "continuable",
+              "label": "Child 11"
+            },
+            {
+              "id": "child-12",
+              "createdAt": 112,
+              "mode": "continuable",
+              "label": "Child 12"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            },
+            {
+              "id": "child-11",
+              "createdAt": 111,
+              "mode": "continuable",
+              "label": "Child 11"
+            },
+            {
+              "id": "child-12",
+              "createdAt": 112,
+              "mode": "continuable",
+              "label": "Child 12"
+            },
+            {
+              "id": "child-13",
+              "createdAt": 113,
+              "mode": "continuable",
+              "label": "Child 13"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            },
+            {
+              "id": "child-11",
+              "createdAt": 111,
+              "mode": "continuable",
+              "label": "Child 11"
+            },
+            {
+              "id": "child-12",
+              "createdAt": 112,
+              "mode": "continuable",
+              "label": "Child 12"
+            },
+            {
+              "id": "child-13",
+              "createdAt": 113,
+              "mode": "continuable",
+              "label": "Child 13"
+            },
+            {
+              "id": "child-14",
+              "createdAt": 114,
+              "mode": "continuable",
+              "label": "Child 14"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "continuable",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "continuable",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "continuable",
+              "label": "Child 4"
+            },
+            {
+              "id": "child-5",
+              "createdAt": 105,
+              "mode": "continuable",
+              "label": "Child 5"
+            },
+            {
+              "id": "child-6",
+              "createdAt": 106,
+              "mode": "continuable",
+              "label": "Child 6"
+            },
+            {
+              "id": "child-7",
+              "createdAt": 107,
+              "mode": "continuable",
+              "label": "Child 7"
+            },
+            {
+              "id": "child-8",
+              "createdAt": 108,
+              "mode": "continuable",
+              "label": "Child 8"
+            },
+            {
+              "id": "child-9",
+              "createdAt": 109,
+              "mode": "continuable",
+              "label": "Child 9"
+            },
+            {
+              "id": "child-10",
+              "createdAt": 110,
+              "mode": "continuable",
+              "label": "Child 10"
+            },
+            {
+              "id": "child-11",
+              "createdAt": 111,
+              "mode": "continuable",
+              "label": "Child 11"
+            },
+            {
+              "id": "child-12",
+              "createdAt": 112,
+              "mode": "continuable",
+              "label": "Child 12"
+            },
+            {
+              "id": "child-13",
+              "createdAt": 113,
+              "mode": "continuable",
+              "label": "Child 13"
+            },
+            {
+              "id": "child-14",
+              "createdAt": 114,
+              "mode": "continuable",
+              "label": "Child 14"
+            },
+            {
+              "id": "child-15",
+              "createdAt": 115,
+              "mode": "continuable",
+              "label": "Child 15"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "catalog-versions",
+      "events": [
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-0",
+            "childCreatedAt": 100,
+            "mode": "one-shot",
+            "label": "Child 0"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 1,
+            "childId": "child-1",
+            "childCreatedAt": 101,
+            "mode": "unknown",
+            "label": "Child 1"
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 2,
+            "childId": "child-2",
+            "childCreatedAt": 102,
+            "mode": "external",
+            "label": "Child 2"
+          },
+          "seq": 2,
+          "time": 120
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 3,
+            "childId": "child-3",
+            "childCreatedAt": 103,
+            "mode": "continuable",
+            "label": "Child 3",
+            "name": "child-3"
+          },
+          "seq": 3,
+          "time": 130
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 3,
+            "childId": "child-4",
+            "childCreatedAt": 104,
+            "mode": "external",
+            "label": "Child 4",
+            "name": "child-4"
+          },
+          "seq": 4,
+          "time": 140
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "one-shot",
+              "label": "Child 0"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "one-shot",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "unknown",
+              "label": "Child 1"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "one-shot",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "unknown",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "external",
+              "label": "Child 2"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "one-shot",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "unknown",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "external",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3",
+              "name": "child-3"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-0",
+              "createdAt": 100,
+              "mode": "one-shot",
+              "label": "Child 0"
+            },
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "unknown",
+              "label": "Child 1"
+            },
+            {
+              "id": "child-2",
+              "createdAt": 102,
+              "mode": "external",
+              "label": "Child 2"
+            },
+            {
+              "id": "child-3",
+              "createdAt": 103,
+              "mode": "continuable",
+              "label": "Child 3",
+              "name": "child-3"
+            },
+            {
+              "id": "child-4",
+              "createdAt": 104,
+              "mode": "external",
+              "label": "Child 4",
+              "name": "child-4"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "inherited-catalog",
+      "inherited": 1,
+      "events": [
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-0",
+            "childCreatedAt": 100,
+            "mode": "continuable",
+            "label": "Child 0"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "session/end-seed",
+          "data": {
+            "inherited": true
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 0,
+            "childId": "child-1",
+            "childCreatedAt": 101,
+            "mode": "continuable",
+            "label": "Child 1"
+          },
+          "seq": 2,
+          "time": 120
+        }
+      ],
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [
+            {
+              "id": "child-1",
+              "createdAt": 101,
+              "mode": "continuable",
+              "label": "Child 1"
+            }
+          ],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "identity-reset",
+      "events": [
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "ancestor"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "child"
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 99
+          },
+          "seq": 2,
+          "time": 120
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "one-shot",
+            "provider": "fork"
+          },
+          "seq": 3,
+          "time": 130
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "ancestor",
+            "seq": 0
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 1
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "one-shot",
+            "seq": 3
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "malformed-identity-reset",
+      "events": [
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "child"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork"
+          },
+          "seq": 1,
+          "time": 110
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 0
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "timing-reset-and-completion",
+      "events": [
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "completed"
+            }
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "ancestor"
+          },
+          "seq": 2,
+          "time": 120
+        },
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 3,
+          "time": 130
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "completed"
+            }
+          },
+          "seq": 4,
+          "time": 140
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "child"
+          },
+          "seq": 5,
+          "time": 150
+        },
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 6,
+          "time": 160
+        },
+        {
+          "type": "step/start",
+          "data": {},
+          "seq": 7,
+          "time": 170
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "cancelled"
+            }
+          },
+          "seq": 8,
+          "time": 180
+        },
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 9,
+          "time": 190
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "completed"
+            }
+          },
+          "seq": 10,
+          "time": 200
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "ancestor",
+            "seq": 2
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "ancestor",
+            "seq": 2
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 130,
+              "through": 130
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "ancestor",
+            "seq": 2
+          },
+          "timing": {
+            "settledMs": 10,
+            "lastTurnCompleted": true
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 160,
+              "through": 160
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 160,
+              "through": 170
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 20,
+            "lastTurnCompleted": false
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 20,
+            "active": {
+              "since": 190,
+              "through": 190
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 5
+          },
+          "timing": {
+            "settledMs": 30,
+            "lastTurnCompleted": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "descriptor-during-turn",
+      "events": [
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "child"
+          },
+          "seq": 1,
+          "time": 110
+        },
+        {
+          "type": "step/start",
+          "data": {},
+          "seq": 2,
+          "time": 120
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "completed"
+            }
+          },
+          "seq": 3,
+          "time": 130
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 1
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 100,
+              "through": 110
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 1
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 100,
+              "through": 120
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 1
+          },
+          "timing": {
+            "settledMs": 30,
+            "lastTurnCompleted": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "clock-regression",
+      "events": [
+        {
+          "type": "subagent/descriptor",
+          "data": {
+            "version": 3,
+            "mode": "continuable",
+            "provider": "fork",
+            "label": "child"
+          },
+          "seq": 0,
+          "time": 100
+        },
+        {
+          "type": "turn/start",
+          "data": {},
+          "seq": 1,
+          "time": 200
+        },
+        {
+          "type": "turn/end",
+          "data": {
+            "reason": {
+              "kind": "completed"
+            }
+          },
+          "seq": 2,
+          "time": 150
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 0
+          },
+          "timing": {
+            "settledMs": 0
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 0
+          },
+          "timing": {
+            "settledMs": 0,
+            "active": {
+              "since": 200,
+              "through": 200
+            }
+          }
+        },
+        {
+          "catalog": [],
+          "catalogError": false,
+          "identity": {
+            "mode": "continuable",
+            "label": "child",
+            "seq": 0
+          },
+          "timing": {
+            "settledMs": 0,
+            "lastTurnCompleted": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "bad-catalog-name",
+      "events": [
+        {
+          "type": "subagent/catalog",
+          "data": {
+            "version": 3,
+            "childId": "child-0",
+            "childCreatedAt": 100,
+            "mode": "continuable",
+            "label": "Child 0",
+            "name": "lead"
+          },
+          "seq": 0,
+          "time": 100
+        }
+      ],
+      "inherited": 0,
+      "snapshots": [
+        {
+          "catalog": null,
+          "catalogError": true,
+          "identity": null,
+          "timing": {
+            "settledMs": 0
+          }
+        }
+      ]
+    }
+  ]
+}

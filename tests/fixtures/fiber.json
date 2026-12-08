@@ -1,0 +1,714 @@
+{
+  "provenance": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "revision": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+    "node": "v26.12.1",
+    "files": {
+      "vendor/cordis/src/fiber.ts": "927bb4933683120ba99c62e8801d2f9da6acf812fbbeac7608d777a664824540",
+      "vendor/cordis/src/context.ts": "bafba86b1ee343789a430f675b7834741fefa4cc6ba2c7067e2bda5fe45049fe",
+      "vendor/cordis/src/utils.ts": "65d3b72f52344a6e5df182c59558ff60a5dc27fc0c58f05b1056d764a763e096",
+      "vendor/cordis/src/events.ts": "5be223a4f8a1c7edddfc9b1509d2b52a2d98e5ec645d72d26c0d00820ea380f8",
+      "vendor/cordis/src/registry.ts": "ae425a8ebe6768d5334958628591d8956d3c92d36eb6ca59b4aafde020a44163",
+      "vendor/cordis/src/reflect.ts": "b1d01770568cb7d5074ce2b7ac4f39cdd77cbf9178b9d8cd9cbf48b4e292f305",
+      "vendor/cordis/src/service.ts": "219ffc1d78d00006552e245c46c0fdb5bba9b9c560c6c222b9c6dced131519bf",
+      "vendor/cordis/src/logger.ts": "c380b67eadaf97506c92ca37b92706897da280c912ce14d01a68d53b9d7e3141",
+      "vendor/cosmokit/lib/index.js": "ba44c0871656e4c7cac2c3c8a2ff644e0d2eb9d6bda7f6355866d686d513268e",
+      "vendor/cosmokit/package.json": "7a1ed1aa96cb336f397efbc62bcc24d85828ad9e1892323fa15d94721d1e9711",
+      "pnpm-lock.yaml": "3ac2c8415378595676a764290c6a7c48d4e0eea4f42d6aafec6660b90eb1887e"
+    },
+    "oracleSha256": "80448f03102f7293bcd5440f8c142205b597001d0618ab70ca76344424686bdd"
+  },
+  "cases": [
+    {
+      "name": "nested",
+      "expected": [
+        "setup",
+        "outer(child)",
+        "last",
+        "child",
+        "first",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "rollback",
+      "expected": [
+        "rollback",
+        "setup failed",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "cleanup-failure",
+      "expected": [
+        "last",
+        "bad",
+        "cleanup failed",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "generator-return",
+      "expected": [
+        "returned",
+        "yielded",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "rollback-failure",
+      "expected": [
+        "rollback failed",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "visibility",
+      "expected": [
+        "outer",
+        "cleanup",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "pending-disposal",
+      "expected": [
+        "remaining:1",
+        "ready",
+        "cleanup",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "readiness",
+      "expected": [
+        "ready",
+        "cleanup",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "sequential-cleanup",
+      "expected": [
+        "last",
+        "start",
+        "called",
+        "end",
+        "first",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "pending-setup-failure",
+      "expected": [
+        "ready:setup failed",
+        "dispose:setup failed",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "async-cleanup-failure",
+      "expected": [
+        "cleanup failed",
+        "remaining:0"
+      ]
+    },
+    {
+      "name": "owner-join",
+      "expected": [
+        "start",
+        "waiting",
+        "end",
+        "owner-done"
+      ]
+    },
+    {
+      "name": "owner-error-isolation",
+      "expected": [
+        "bad",
+        "sibling",
+        "logged:broken",
+        "done"
+      ]
+    },
+    {
+      "name": "context-shared",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        "setup",
+        "watcher",
+        "",
+        "cleanup",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "context-override",
+      "expected": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        "setup",
+        "",
+        "watcher",
+        "cleanup",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "context-inherited",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        "setup",
+        "",
+        "watcher",
+        "cleanup",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "service-shared",
+      "expected": [
+        true,
+        true,
+        true,
+        "contents",
+        "duplicate",
+        true,
+        true,
+        "replacement",
+        true
+      ]
+    },
+    {
+      "name": "service-independent",
+      "expected": [
+        true,
+        true,
+        true,
+        "contents",
+        "duplicate",
+        true,
+        true,
+        "replacement",
+        true
+      ]
+    },
+    {
+      "name": "update-owner",
+      "expected": [
+        "missing",
+        true,
+        2,
+        3,
+        "foreign",
+        "foreign-attribute",
+        3,
+        "removed"
+      ]
+    },
+    {
+      "name": "update-live-provider",
+      "expected": [
+        "missing",
+        true,
+        2,
+        3,
+        "foreign",
+        "foreign-attribute",
+        3,
+        "old-owner",
+        true,
+        6,
+        "removed"
+      ]
+    },
+    {
+      "name": "isolation-basic",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        "clock",
+        "missing",
+        "disk",
+        "memory",
+        true,
+        "updated",
+        "disk",
+        true,
+        "clock",
+        true,
+        "disk",
+        "replacement"
+      ]
+    },
+    {
+      "name": "isolation-labels",
+      "expected": [
+        "shared",
+        true,
+        true,
+        "duplicate",
+        "updated",
+        "updated",
+        "updated",
+        true,
+        true,
+        "other-root"
+      ]
+    },
+    {
+      "name": "isolation-ownership",
+      "expected": [
+        "foreign",
+        "disk",
+        "memory",
+        true,
+        "disk"
+      ]
+    },
+    {
+      "name": "accessor-forwarding",
+      "expected": [
+        "disk",
+        "memory",
+        true,
+        "disk",
+        "updated",
+        "updated",
+        "replacement",
+        "updated",
+        true,
+        true
+      ]
+    },
+    {
+      "name": "accessor-declarations",
+      "expected": [
+        "readonly",
+        "duplicate",
+        "accessor-conflict",
+        42,
+        "rejected",
+        7,
+        "service-conflict"
+      ]
+    },
+    {
+      "name": "events-mutation",
+      "expected": [
+        "prepend",
+        "first",
+        "removed",
+        "again",
+        "prepend",
+        "first",
+        "new"
+      ]
+    },
+    {
+      "name": "events-once",
+      "expected": [
+        "outer",
+        "regular:nested",
+        "regular:outer",
+        "regular:again"
+      ]
+    },
+    {
+      "name": "events-failure",
+      "expected": [
+        "bad",
+        "error",
+        "later"
+      ]
+    },
+    {
+      "name": "events-reentrant",
+      "expected": [
+        "once",
+        "once"
+      ]
+    },
+    {
+      "name": "mixin-forwarding",
+      "expected": [
+        1,
+        10,
+        1,
+        20,
+        20,
+        2,
+        "conflict",
+        true,
+        2,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "events-isolation",
+      "expected": [
+        "root",
+        "local",
+        "root"
+      ]
+    },
+    {
+      "name": "dispatch-bail",
+      "expected": [
+        "first",
+        "second",
+        0,
+        "first",
+        "second",
+        "",
+        "first",
+        "second",
+        "third",
+        "fallback",
+        "first",
+        "second",
+        "third",
+        "fallback",
+        "first",
+        "second",
+        "handled"
+      ]
+    },
+    {
+      "name": "dispatch-serial",
+      "expected": [
+        "start:request",
+        "end",
+        "handled",
+        0
+      ]
+    },
+    {
+      "name": "dispatch-parallel",
+      "expected": [
+        "first",
+        "second",
+        "third",
+        "first-end",
+        "first-error",
+        "second-error"
+      ]
+    },
+    {
+      "name": "dispatch-waterfall",
+      "expected": [
+        "outer:data",
+        "inner:data",
+        "final",
+        "outer-end",
+        7,
+        "veto",
+        "stop",
+        "one-final",
+        "next() called multiple times"
+      ]
+    },
+    {
+      "name": "dispatch-waterfall-async",
+      "expected": [
+        "before:data",
+        "final",
+        "after",
+        5
+      ]
+    },
+    {
+      "name": "targeting-modes",
+      "expected": [
+        "emit",
+        "child",
+        "bail",
+        "child",
+        "serial",
+        "child",
+        "parallel",
+        "child",
+        "child-wrap",
+        "final"
+      ]
+    },
+    {
+      "name": "targeting-filter-mutation",
+      "expected": [
+        "first",
+        "last",
+        "new"
+      ]
+    },
+    {
+      "name": "unfiltered-modes",
+      "expected": [
+        "emit",
+        "audit",
+        "bail",
+        "audit",
+        "serial",
+        "audit",
+        "parallel",
+        "audit",
+        "audit-wrap",
+        "final",
+        "once"
+      ]
+    },
+    {
+      "name": "interception-observer",
+      "expected": [
+        "observe:emit:sample",
+        "first:value-changed",
+        "late:value-changed",
+        "internal"
+      ]
+    },
+    {
+      "name": "interception-listener",
+      "expected": [
+        "two",
+        "one",
+        true,
+        "released",
+        "manual"
+      ]
+    },
+    {
+      "name": "registry-class-lifetime",
+      "expected": [
+        true,
+        true,
+        "disk",
+        true,
+        "message",
+        "closed",
+        null,
+        false,
+        true,
+        true,
+        2,
+        1,
+        false
+      ]
+    },
+    {
+      "name": "registry-settings",
+      "expected": [
+        "validate",
+        "construct:custom",
+        "validate",
+        "construct:./data",
+        true,
+        "close:./data",
+        "close:custom"
+      ]
+    },
+    {
+      "name": "startup-ready",
+      "expected": [
+        "initialize",
+        "started",
+        "initialized",
+        "ready",
+        "initializer cleanup",
+        "constructor cleanup"
+      ]
+    },
+    {
+      "name": "startup-close",
+      "expected": [
+        "initialize",
+        "started",
+        "close requested",
+        "initialized",
+        "initializer cleanup",
+        "constructor cleanup"
+      ]
+    },
+    {
+      "name": "dependency-required",
+      "expected": [
+        "pending:true",
+        "one dependency",
+        "construct:disk:0",
+        "ready",
+        "cleanup",
+        "registered:false"
+      ]
+    },
+    {
+      "name": "dependency-provider-ready",
+      "expected": [
+        "waiting",
+        "provider ready",
+        "consumer:disk"
+      ]
+    },
+    {
+      "name": "dependency-reactivation",
+      "expected": [
+        "start:first",
+        "stop:first",
+        "registered:true",
+        "start:second",
+        "stop:second"
+      ]
+    },
+    {
+      "name": "dependency-replacement-cleanup",
+      "expected": [
+        "start:old",
+        "cleanup waiting",
+        "stop:old:current:new",
+        "start:new",
+        "stop:new:current:new"
+      ]
+    },
+    {
+      "name": "dependency-chain-cleanup",
+      "expected": [
+        "cleanup waiting",
+        "top:middle",
+        "middle:base",
+        "base",
+        "registered:true:true"
+      ]
+    },
+    {
+      "name": "dependency-loss-during-startup",
+      "expected": [
+        "construct:old",
+        "ready:old",
+        "initialize cleanup:old",
+        "effect:old",
+        "construct:new",
+        "ready:new",
+        "initialize cleanup:new",
+        "effect:new"
+      ]
+    },
+    {
+      "name": "lifecycle-update-restart",
+      "expected": [
+        "start:first",
+        "start:second",
+        "commit:changed",
+        "update:changed",
+        "stop:first",
+        "start:changed",
+        "effective:changed",
+        "stop:changed",
+        "stop:second"
+      ]
+    },
+    {
+      "name": "lifecycle-update-retain",
+      "expected": [
+        "start:first",
+        "start:second",
+        "commit:changed",
+        "update:changed",
+        "effective:changed",
+        "stop:first",
+        "stop:second"
+      ]
+    },
+    {
+      "name": "plugin-publication",
+      "expected": [
+        "registered",
+        "construct",
+        "removed"
+      ]
+    },
+    {
+      "name": "lifecycle-service-notifications",
+      "expected": [
+        [
+          "root",
+          "storage",
+          "disk"
+        ],
+        [
+          "other",
+          "storage",
+          "memory"
+        ],
+        [
+          "root",
+          "storage",
+          null
+        ],
+        [
+          "other",
+          "storage",
+          null
+        ]
+      ]
+    },
+    {
+      "name": "binding-shared-state-and-ownership",
+      "expected": [
+        1,
+        2,
+        2,
+        10,
+        5,
+        "consumer cleanup",
+        5
+      ]
+    },
+    {
+      "name": "registry-map-live-iteration",
+      "expected": [
+        "First",
+        "Third",
+        true,
+        2,
+        false,
+        4
+      ]
+    },
+    {
+      "name": "integration-nested-provider-update",
+      "expected": [
+        [
+          "start",
+          "old"
+        ],
+        [
+          "stop",
+          "old"
+        ],
+        [
+          "start",
+          "new"
+        ],
+        [
+          "stop",
+          "new"
+        ]
+      ]
+    }
+  ]
+}

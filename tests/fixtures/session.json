@@ -1,0 +1,100 @@
+{
+  "provenance": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "revision": "2e39e70496aa02986ca6a820c5d497e816b69d7e",
+    "node": "v26.12.1",
+    "files": {
+      "vendor/cordis/lib/index.js": "2ce7f4e7b535ba2e67f3adfeca515ea59ddbf28caa1035b60cfb8a39bf4119b3",
+      "vendor/cosmokit/lib/index.js": "ba44c0871656e4c7cac2c3c8a2ff644e0d2eb9d6bda7f6355866d686d513268e",
+      "packages/core/session/lib/index.js": "0cfa810b5cd83b1aad3a9974263bb5b864aa2bb1c07d6b7ca75f7ff58de810ad",
+      "packages/util/brand/lib/index.js": "14feb59256b891982b2017d73ed03ee65e2a7365f48e4902a856acb0e52d5eb0",
+      "packages/util/values/lib/index.js": "8b4ffdf40126d48bd22017b4671f7e90612d01833fc865f7a0b60d3de4183e8b",
+      "packages/core/scope/lib/index.js": "2829df71d76e08941457d4dd173eac60783e55354921137c8b75e8b5c0d2ecca",
+      "packages/llm/llm/lib/index.js": "2ae8ba1a68ef499b3b32beda92f5a2c1439acb462a4e46db97015c406bd3f2d8",
+      "packages/typert/protocol/lib/index.js": "57add890539b0db57f7d6ef3b44bcf5610d151a02156741c7aab04e8736bb284",
+      "packages/util/error/lib/index.js": "89d44f80c41d7e4da586ab76b0faa9747270f3947963d17a534df8404ab9d631",
+      "packages/util/crypto/lib/index.js": "640b26c8e5a1156c6c8e8749a22f805c9c0e34444778eb4ee9529be3e88ec862",
+      "vendor/schemastery/lib/index.cjs": "aca1c1a47c7b6034feee01501aefca3e6dd97a0bac4fe334fd30647ae5a9e480",
+      "packages/util/timeout/lib/index.js": "f9a79fd5194bb4d6321e6d2d5b5eb72f99c683452e1defbb75fad52f76aed667",
+      "packages/core/session/src/index.ts": "8941b4c7a45debf2443b0f937830f806130167e3ef53426833f7225dd5a8bb8f",
+      "packages/core/session/src/types.ts": "9d128cf9c9fe8f7de06844268c1e7de596b62ff1b5b980d7fc2b4a75632f82a9",
+      "packages/core/session/src/surface.ts": "b549e49ed9c0df3607b7e61391cc2d8eaba59ba2410930c83527b9091a8495e5",
+      "pnpm-lock.yaml": "3ac2c8415378595676a764290c6a7c48d4e0eea4f42d6aafec6660b90eb1887e"
+    },
+    "oracleSha256": "14bf61d2550c93756cd988dc7c20a47a451bf2669d64b001c600f47c9266e362"
+  },
+  "cases": [
+    {
+      "name": "log-snapshot",
+      "expected": {
+        "ids": [
+          "session-1",
+          "session-2"
+        ],
+        "seqs": [
+          2,
+          0
+        ],
+        "events": [
+          {
+            "type": "turn/start",
+            "seq": 0,
+            "data": {
+              "turn": 1,
+              "extra": [
+                {
+                  "value": "original"
+                }
+              ]
+            }
+          },
+          {
+            "type": "turn/end",
+            "seq": 1,
+            "data": {
+              "turn": 1,
+              "reason": {
+                "kind": "completed"
+              }
+            }
+          }
+        ],
+        "frozen": true
+      }
+    },
+    {
+      "name": "owner-close-during-append",
+      "expected": {
+        "out": [
+          true,
+          "last observer",
+          "disposed"
+        ],
+        "rejected": true,
+        "seq": 1,
+        "removed": true
+      }
+    },
+    {
+      "name": "creation-rollback",
+      "expected": [
+        true,
+        "append rejected",
+        "same",
+        "creation rejected",
+        true,
+        "same"
+      ]
+    },
+    {
+      "name": "dispatch-and-listener-snapshot",
+      "expected": [
+        "rejected",
+        0,
+        "reentrant rejected",
+        "second",
+        "new"
+      ]
+    }
+  ]
+}
