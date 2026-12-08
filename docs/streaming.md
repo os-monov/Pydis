@@ -52,7 +52,7 @@ do not append session events. `MockProvider(..., chunk_size=16)` emits determini
 chunks when a callback is present and returns the same response either way. Its
 recorded requests omit callbacks so they do not retain finished request lifetimes.
 
-OpenRouter requests SSE when a callback is present. HTTPX decodes byte/UTF-8/line
+Ramp Router and OpenRouter request SSE when a callback is present. HTTPX decodes byte/UTF-8/line
 boundaries; SSE framing supports comments, CRLF and multiline data. The adapter
 accumulates text/argument fragments per item and checks them against the final
 `response.completed` or token-limited `response.incomplete` snapshot before returning it. A complete JSON fallback is
@@ -63,9 +63,9 @@ other than `max_output_tokens` are errors. Conflicting IDs/content and malformed
 data also fail. Refusal, multimodal output and retries remain unsupported. No early tool execution is introduced.
 Cache hits/writes are subtracted from aggregate input tokens to match disjoint
 accounting. Inconsistent provider total-token counts are omitted.
-See [usage accounting](https://github.com/OpenRouterTeam/docs/blob/main/cookbook/administration/usage-accounting.mdx)
-and [reasoning events](https://github.com/OpenRouterTeam/docs/blob/main/guides/best-practices/reasoning-tokens.mdx).
-See the [provider streaming reference](https://github.com/OpenRouterTeam/docs/blob/main/api_reference/streaming.mdx).
+See the [Ramp Router Responses reference](https://docs.router.com/api/responses-and-messages)
+for request fields and JSON/SSE response formats. Provider-specific cost and
+routing metadata are not exposed by this adapter.
 
 ## Response accumulation
 
@@ -80,7 +80,7 @@ replayed = ResponseAccumulator.restore(records).response()
 ```
 
 For providers emitting full item/finish updates (including MockProvider and the
-OpenRouter SSE path), replay yields the same response. Providers that emit no
+Ramp Router and OpenRouter SSE paths), replay yields the same response. Providers that emit no
 updates, including JSON fallback responses, still return their authoritative
 response; an empty accumulator cannot reconstruct content it never received.
 
@@ -94,7 +94,7 @@ and ignores later content updates to that item while retaining them in the
 record stream. `response(interrupted=True)` returns nonblank text/reasoning only,
 without tool calls or opaque reasoning replay data. `max-tokens` also drops tools.
 Unclosed tool arguments require an explicit `tool-calls` finish before assembly;
-missing call identity/name is an error. The OpenRouter wire validator remains
+missing call identity/name is an error. The shared Responses wire validator remains
 stricter: its received fragments must agree with the final provider snapshot.
 
 The record schema retains Responses item IDs and content indices and is not the

@@ -15,6 +15,7 @@ AVAILABLE = importlib.util.find_spec('httpx') is not None
 if AVAILABLE:
     import httpx
     from pydis.plugins.openrouter import OpenRouter, OpenRouterSettings, OpenRouterError
+    from pydis.plugins.ramp_router import RampRouter, RampRouterSettings, RampRouterError
 
 
 def completed(*items):
@@ -23,10 +24,17 @@ def completed(*items):
 
 @unittest.skipUnless(AVAILABLE, 'requires openrouter extra')
 class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
+    if AVAILABLE:
+        provider_class = OpenRouter
+        settings_class = OpenRouterSettings
+        error_class = OpenRouterError
+    provider_name = 'openrouter'
+    endpoint = 'https://openrouter.ai/api/v1/responses'
+
     async def build(self, handler):
         client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
-        with patch('pydis.plugins.openrouter.provider.httpx.AsyncClient', return_value=client) as factory:
-            app = await (Harness().plugin(LlmRuntime).plugin(OpenRouter, {
+        with patch('pydis.plugins.llm.responses.provider.httpx.AsyncClient', return_value=client) as factory:
+            app = await (Harness().plugin(LlmRuntime).plugin(self.provider_class, {
                 'model': 'test/model', 'api_key': 'secret-test-key',
             }).build())
         self.addAsyncCleanup(app.aclose)
@@ -39,15 +47,15 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             models.append(json.loads(request.content)['model'])
             return httpx.Response(200, json=completed())
         app, _ = await self.build(handler)
-        await app.ctx.llm.generate(provider='openrouter', model='first/model', input=())
-        await app.ctx.llm.generate(provider='openrouter', model='second/model', input=())
+        await app.ctx.llm.generate(provider=self.provider_name, model='first/model', input=())
+        await app.ctx.llm.generate(provider=self.provider_name, model='second/model', input=())
         self.assertEqual(models, ['first/model', 'second/model'])
 
     async def test_request_and_text_tool_response(self):
         received = []
         def handler(request):
             received.append(json.loads(request.content))
-            self.assertEqual(str(request.url), 'https://openrouter.ai/api/v1/responses')
+            self.assertEqual(str(request.url), self.endpoint)
             return httpx.Response(200, json=completed(
                 {'type': 'message', 'role': 'assistant', 'content': [
                     {'type': 'output_text', 'text': 'Hello '}, {'type': 'output_text', 'text': 'world'}]},
@@ -55,7 +63,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             ))
         app, client = await self.build(handler)
         history = (Message('user', 'hi'), FunctionCall('c1', 'echo', '{}'), FunctionCallOutput('c1', 'ok'))
-        response = await app.ctx.llm.generate(provider='openrouter', model='test/model', input=history, instructions='Be brief',
+        response = await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=history, instructions='Be brief',
                                             tools=(ToolSchema('echo', 'Echo', {'type': 'object'}),))
         self.assertEqual(response.output, (Message('assistant', 'Hello world'), FunctionCall('c2', 'echo', '{}')))
         self.assertEqual(received[0]['input'], [item.to_dict() for item in history])
@@ -71,8 +79,8 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
                            (200, completed({'type': 'reasoning'})), (200, completed({'type': 'message'}))]:
             with self.subTest(code=code, body=body):
                 app, _ = await self.build(lambda request: httpx.Response(code, json=body))
-                with self.assertRaises(OpenRouterError) as error:
-                    await app.ctx.llm.generate(provider='openrouter', model='test/model', input=())
+                with self.assertRaises(self.error_class) as error:
+                    await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=())
                 self.assertNotIn('secret-test-key', str(error.exception))
                 await app.aclose()
 
@@ -81,8 +89,8 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             raise httpx.ReadTimeout('secret-test-key')
         for handler in [timeout, lambda request: httpx.Response(200, content=b'not json')]:
             app, _ = await self.build(handler)
-            with self.assertRaises(OpenRouterError) as error:
-                await app.ctx.llm.generate(provider='openrouter', model='test/model', input=())
+            with self.assertRaises(self.error_class) as error:
+                await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=())
             self.assertNotIn('secret-test-key', str(error.exception))
             await app.aclose()
 
@@ -96,7 +104,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(client.is_closed)
                 stopped.set()
         app, client = await self.build(handler)
-        task = asyncio.create_task(app.ctx.llm.generate(provider='openrouter', model='test/model', input=()))
+        task = asyncio.create_task(app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=()))
         await started.wait()
         await app.aclose()
         with self.assertRaises(asyncio.CancelledError):
@@ -105,22 +113,22 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(client.is_closed)
 
     def test_settings_and_unsupported_output(self):
-        self.assertNotIn('private-key', repr(OpenRouterSettings('private-key', 'test/model')))
+        self.assertNotIn('private-key', repr(self.settings_class('private-key', 'test/model')))
         for values in ({}, {'api_key': 'key', 'model': ''}, {'api_key': 'key', 'model': 'model', 'timeout': float('inf')}):
             with self.assertRaises(ValueError):
-                OpenRouterSettings.from_mapping(values)
-        with self.assertRaises(OpenRouterError):
-            OpenRouter.parse(completed({'type': 'message', 'role': 'assistant', 'content': [{'type': 'refusal'}]}))
+                self.settings_class.from_mapping(values)
+        with self.assertRaises(self.error_class):
+            self.provider_class.parse(completed({'type': 'message', 'role': 'assistant', 'content': [{'type': 'refusal'}]}))
 
     async def test_default_harness_end_to_end_with_mock_http(self):
         from pydis.harness.default import default
         client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=completed(
             {'type': 'message', 'role': 'assistant', 'content': [{'type': 'output_text', 'text': 'Hello'}]},
         ))))
-        with patch('pydis.plugins.openrouter.provider.httpx.AsyncClient', return_value=client):
-            app = await default(OpenRouterSettings('test-key', 'test/model')).build()
+        with patch('pydis.plugins.llm.responses.provider.httpx.AsyncClient', return_value=client):
+            app = await default(self.settings_class('test-key', 'test/model')).build()
         try:
-            session = app.sessions.create('local', provider='openrouter', model='test/model')
+            session = app.sessions.create('local', provider=self.provider_name, model='test/model')
             result = await session.run('Hi')
             self.assertEqual(result.output, (Message('assistant', 'Hello'),))
             self.assertEqual(session.events[-1].data['status'], 'completed')
@@ -156,7 +164,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(json.loads(request.content)['stream'])
             return httpx.Response(200, headers={'content-type': 'text/event-stream'}, stream=stream)
         app, _ = await self.build(handler)
-        response = await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=updates.append)
+        response = await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=updates.append)
         self.assertEqual(response.output, (FunctionCall('c1', 'echo', '{"x":1}'), Message('assistant', 'Héllo')))
         self.assertEqual([update for update in updates if isinstance(update, (TextDelta, ToolArgumentsDelta))], [ToolArgumentsDelta('tool', 0, '{"x":'), TextDelta('text', 1, 'Hé'),
                                   ToolArgumentsDelta('tool', 0, '1}'), TextDelta('text', 1, 'llo')])
@@ -178,8 +186,8 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
                 app, _ = await self.build(lambda request: httpx.Response(200, text=body,
                                            headers={'content-type': 'text/event-stream'}))
                 updates = []
-                with self.assertRaises(OpenRouterError) as error:
-                    await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=updates.append)
+                with self.assertRaises(self.error_class) as error:
+                    await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=updates.append)
                 self.assertEqual(len(updates), 1)
                 self.assertNotIn('secret-key', str(error.exception))
                 await app.aclose()
@@ -196,7 +204,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         stream = Stream()
         app, client = await self.build(lambda request: httpx.Response(200, stream=stream,
                                       headers={'content-type': 'text/event-stream'}))
-        task = asyncio.create_task(app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=lambda update: started.set()))
+        task = asyncio.create_task(app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=lambda update: started.set()))
         await started.wait()
         await app.aclose()
         with self.assertRaises(asyncio.CancelledError):
@@ -210,13 +218,13 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         body = 'data: {"type":"response.function_call_arguments.delta","item_id":"t","output_index":0,"delta":"{\\"x\\":"}\n\n'
         client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(
             200, text=body, headers={'content-type': 'text/event-stream'})))
-        with patch('pydis.plugins.openrouter.provider.httpx.AsyncClient', return_value=client):
-            app = await default(OpenRouterSettings('test-key', 'test/model')).build()
+        with patch('pydis.plugins.llm.responses.provider.httpx.AsyncClient', return_value=client):
+            app = await default(self.settings_class('test-key', 'test/model')).build()
         self.addAsyncCleanup(app.aclose)
         calls = []
         app.ctx.tools.register(ToolDefinition('echo', '', {'type': 'object'}, lambda args: calls.append(args)))
-        session = app.sessions.create(provider='openrouter', model='test/model')
-        with self.assertRaises(OpenRouterError):
+        session = app.sessions.create(provider=self.provider_name, model='test/model')
+        with self.assertRaises(self.error_class):
             await session.run('Hi')
         self.assertEqual(calls, [])
         self.assertEqual(app.ctx.projection.view(session).items, (Message('user', 'Hi'),))
@@ -229,7 +237,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         def fail(update):
             raise error
         with self.assertRaises(ValueError) as raised:
-            await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=fail)
+            await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=fail)
         self.assertIs(raised.exception, error)
 
     async def test_reasoning_usage_boundaries_and_accumulation(self):
@@ -254,13 +262,13 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         payload = ''.join('data: ' + json.dumps(frame) + '\n\n' for frame in frames)
         app, _ = await self.build(lambda request: httpx.Response(200, text=payload, headers={'content-type': 'text/event-stream'}))
         stream = ResponseAccumulator()
-        result = await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=stream.push)
+        result = await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=stream.push)
         self.assertEqual(result.output, (Reasoning('Think', 'Brief', 'r', 'opaque'), Message('assistant', 'Hi')))
         self.assertEqual(result.usage, TokenUsage(60, 20, 120, 30, 10, 5))
         self.assertEqual(result.finish, ResponseFinished())
         self.assertEqual(stream.response(), result)
         self.assertEqual(ResponseAccumulator.restore(stream.snapshot()).response(), result)
-        self.assertEqual(OpenRouter.parse(final), result)
+        self.assertEqual(self.provider_class.parse(final), result)
 
     async def test_token_limit_retains_text_and_excludes_tool_arguments(self):
         from pydis.plugins.llm import ResponseAccumulator, ResponseFinished
@@ -277,7 +285,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
         payload = ''.join('data: ' + json.dumps(frame) + '\n\n' for frame in frames)
         app, _ = await self.build(lambda request: httpx.Response(200, text=payload, headers={'content-type': 'text/event-stream'}))
         stream = ResponseAccumulator()
-        result = await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=stream.push)
+        result = await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=stream.push)
         self.assertEqual(result.output, (Message('assistant', 'prefix'),))
         self.assertEqual(result.finish, ResponseFinished('max-tokens'))
         self.assertEqual(stream.response(), result)
@@ -292,7 +300,7 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             if isinstance(update, ResponseFinished):
                 raise expected
         with self.assertRaises(ValueError) as raised:
-            await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(), on_update=observe)
+            await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(), on_update=observe)
         self.assertIs(raised.exception, expected)
 
     def test_usage_validation_and_inconsistent_total(self):
@@ -300,8 +308,8 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
                       {'input_tokens': 5, 'output_tokens': 1, 'input_tokens_details': {'cached_tokens': 6}},
                       {'input_tokens': 5, 'output_tokens': 1, 'input_tokens_details': []}):
             with self.assertRaises(ValueError):
-                OpenRouter.parse({**completed(), 'usage': usage})
-        result = OpenRouter.parse({**completed(), 'usage': {'input_tokens': 5, 'output_tokens': 1, 'total_tokens': 20}})
+                self.provider_class.parse({**completed(), 'usage': usage})
+        result = self.provider_class.parse({**completed(), 'usage': {'input_tokens': 5, 'output_tokens': 1, 'total_tokens': 20}})
         self.assertIsNone(result.usage.total_tokens)
 
     async def test_reasoning_request_does_not_replay_unattributed_provider_state(self):
@@ -312,9 +320,19 @@ class OpenRouterTests(unittest.IsolatedAsyncioTestCase):
             return httpx.Response(200, json=completed())
         app, _ = await self.build(handler)
         item = Reasoning('thinking', 'summary', 'provider-id', 'opaque-state')
-        await app.ctx.llm.generate(provider='openrouter', model='test/model', input=(item,))
+        await app.ctx.llm.generate(provider=self.provider_name, model='test/model', input=(item,))
         sent = received[0]['input'][0]
         self.assertNotIn('id', sent)
         self.assertNotIn('encrypted_content', sent)
         self.assertEqual(sent['summary'][0]['text'], 'summary')
         self.assertEqual(item.encrypted_content, 'opaque-state')
+
+
+@unittest.skipUnless(AVAILABLE, 'requires ramp-router extra')
+class RampRouterTests(OpenRouterTests):
+    if AVAILABLE:
+        provider_class = RampRouter
+        settings_class = RampRouterSettings
+        error_class = RampRouterError
+    provider_name = 'ramp-router'
+    endpoint = 'https://api.router.com/v1/responses'

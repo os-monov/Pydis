@@ -81,3 +81,37 @@ class PreferencesTests(unittest.TestCase):
                  patch('sys.stderr', new_callable=io.StringIO) as stderr:
                 self.assertEqual(main(['start']), 2)
                 self.assertNotIn('secret-key', stderr.getvalue())
+
+
+    def test_new_configuration_defaults_to_ramp_router(self):
+        self.preferences.model('gpt-6-luna')
+        with patch.dict(os.environ, {'RAMP_ROUTER_API_KEY': 'ramp-key', 'OPENROUTER_API_KEY': 'other-key'}):
+            settings = self.preferences.resolve()
+        self.assertEqual(settings.provider, 'ramp-router')
+        self.assertEqual(settings.api_key, 'ramp-key')
+        self.assertEqual(settings.model, 'gpt-6-luna')
+        self.assertNotIn('ramp-key', repr(settings))
+
+    def test_provider_credentials_and_models_are_isolated(self):
+        self.preferences.provider('ramp-router', api_key='ramp-key')
+        self.preferences.model('ramp-model')
+        self.preferences.provider('openrouter', api_key='open-key')
+        self.preferences.model('open-model')
+        ramp = self.preferences.resolve(provider='ramp-router')
+        opened = self.preferences.resolve()
+        self.assertEqual((ramp.provider, ramp.api_key, ramp.model), ('ramp-router', 'ramp-key', 'ramp-model'))
+        self.assertEqual((opened.provider, opened.api_key, opened.model), ('openrouter', 'open-key', 'open-model'))
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'open-override'}):
+            self.assertEqual(self.preferences.resolve(provider='ramp-router').api_key, 'ramp-key')
+
+    def test_cli_passes_selected_provider_to_playground(self):
+        self.preferences.provider('ramp-router', api_key='ramp-key')
+        self.preferences.model('ramp-model')
+        self.preferences.provider('openrouter', api_key='open-key')
+        self.preferences.model('open-model')
+        with patch('pydis.interfaces.config.Preferences', return_value=self.preferences), \
+             patch('pydis.interfaces.terminal.Playground') as app:
+            self.assertEqual(main(['start', '--provider', 'ramp-router']), 0)
+            self.assertEqual(app.call_args.kwargs['provider'], 'ramp-router')
+            self.assertEqual(app.call_args.kwargs['model'], 'ramp-model')
+        self.assertEqual(self.preferences.resolve().provider, 'openrouter')

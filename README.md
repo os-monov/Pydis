@@ -18,10 +18,10 @@ The package installs as `pydis-harness`; import it as `pydis`.
 
 The example below gives an agent a tool to look up Python packages on PyPI. Ask it to compare package requirements, and it fetches the metadata before answering.
 
-Install the provider extra and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in your environment. Use an OpenRouter model that supports tool calling.
+Requires pydis 0.3.5+. Install the provider extra and set `RAMP_ROUTER_API_KEY` and `RAMP_ROUTER_MODEL` in your environment. Use a [Ramp Router](https://docs.router.com/api/responses-and-messages) model that supports tool calling.
 
 ```sh
-pip install "pydis-harness[openrouter]"
+pip install "pydis-harness[ramp-router]>=0.3.5"
 ```
 
 Save this as `myapp.py`:
@@ -38,7 +38,7 @@ from pydis.harness import Harness
 from pydis.plugins import (
     LlmRuntime, Loops, Projection, Sessions, SystemPrompt, ToolCalls, Tools,
 )
-from pydis.plugins.openrouter import OpenRouter
+from pydis.plugins.ramp_router import RampRouter
 from pydis.plugins.sessions import Message
 from pydis.plugins.tools import ToolDefinition
 
@@ -70,7 +70,7 @@ class PyPILookup:
 
 
 async def main():
-    model = os.environ["OPENROUTER_MODEL"]
+    model = os.environ["RAMP_ROUTER_MODEL"]
     harness = await (
         Harness()
         .plugin(Sessions)
@@ -79,13 +79,13 @@ async def main():
         .plugin(Tools)
         .plugin(ToolCalls)
         .plugin(LlmRuntime)
-        .plugin(OpenRouter, {"api_key": os.environ["OPENROUTER_API_KEY"], "model": model})
+        .plugin(RampRouter, {"api_key": os.environ["RAMP_ROUTER_API_KEY"], "model": model})
         .plugin(PyPILookup)
         .plugin(Loops)
         .build()
     )
     try:
-        session = harness.sessions.create("packages", provider="openrouter", model=model)
+        session = harness.sessions.create("packages", provider="ramp-router", model=model)
         result = await session.run(
             "Look up httpx and rich on PyPI. Compare their latest versions' "
             "Python requirements. Can I use both on Python 3.11?"
